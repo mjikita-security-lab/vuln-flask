@@ -7,8 +7,7 @@ app = Flask(__name__)
 def user():
     name = request.args.get("name")
     db = sqlite3.connect("app.db")
-    # Medvetet sårbart: SQL-injektion
-    return str(db.execute("SELECT * FROM users WHERE name = '" + name + "'").fetchall())
+    return str(db.execute("SELECT * FROM users WHERE name = ?", (name,)).fetchall())
 
 @app.route("/ping")
 def ping():

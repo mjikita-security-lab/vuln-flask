@@ -14,3 +14,9 @@ def ping():
     host = request.args.get("host")
     # Medvetet sårbart: kommandoinjektion
     return subprocess.check_output("ping -c 1 " + host, shell=True)
+
+@app.route("/calc")
+def calc():
+    expr = request.args.get("x")
+    # Medvetet sårbart: kodinjektion via eval
+    return str(eval(expr))
